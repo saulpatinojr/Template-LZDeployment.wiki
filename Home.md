@@ -82,7 +82,7 @@ An Azure Landing Zone is a **preconfigured Azure environment** that follows ente
 
 - **Repository:** [HCW-Plan_LZDeployment](https://github.com/saulpatinojr/HCW-Plan_LZDeployment)
 - **Microsoft CAF:** [Cloud Adoption Framework - Landing Zones](https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/)
-- **Azure Verified Modules:** [AVM Terraform Requirements](https://azure.github.io/Azure-Verified-Modules/)
+- **Azure Verified Modules:** [AVM Terraform Requirements](https://azure.github.io/Azure-Verified-Modules/indexes/terraform/)
 - **Azure Landing Zone Documentation:** [ALZ Documentation](https://azure.github.io/Azure-Landing-Zones/)
 ---
 
