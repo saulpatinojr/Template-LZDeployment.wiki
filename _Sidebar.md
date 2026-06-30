@@ -9,6 +9,10 @@
 - **[Phase Roadmap](Phase-Roadmap)**
 - [Phase 0 Completion](Phase-0-Completion)
 - [Phases 0-2 Summary](Phases-0-2-Summary)
+- **[Planning & Architecture](Planning-Architecture)** ⭐ NEW
+  - Unified Roadmap & Plan
+  - Implementation Strategy
+  - Architecture Decisions
 
 ### Architecture & Design
 - **[Architecture Overview](Architecture)**
@@ -26,6 +30,13 @@
   - Optional Tags
   - Cost Allocation
 
+### AVM Compliance ⭐ NEW
+- **[AVM Compliance Guide](AVM-Compliance)** ⭐ NEW
+  - Quick Reference
+  - Phase 1 Status (✅ Complete)
+  - Implementation Strategy
+  - Phases 2-4 Roadmap
+
 ### Security & Access
 - **[RBAC & Access Control](RBAC-Access-Control)**
   - Entra Security Groups
@@ -35,6 +46,9 @@
   - OIDC Federation
   - Zero-Password Auth
   - 3-Tier Architecture
+- **[Requirements & RBAC](Requirements)** ⭐ NEW
+  - RBAC Requirements
+  - System Requirements
 
 ### Phase 1: Prerequisites
 - **[Phase 1 Overview](Phase-1-Prerequisites)**
@@ -55,6 +69,13 @@
 - [Terraform Layers](Terraform-Layers)
 - [CI/CD Workflows](CI-CD-Workflows)
 
+### Implementation Tasks ⭐ NEW
+- **[Implementation Tasks & Phases](Implementation-Tasks)** ⭐ NEW
+  - Task 1.1 - Service Principals
+  - Task 1.3 - Terraform Sandbox
+  - Phase 1-4 Implementations
+  - Testing & Validation
+
 ### Deployment Guide
 - **[Terraform Workflow](Deployment-Guide)**
 - [Layer 0: Management Groups](Terraform-Layer-0)
@@ -64,6 +85,9 @@
 - [Layer 4: Security](Terraform-Layer-4)
 - [Layer 5: Sandbox](Terraform-Layer-5)
 - [Rollback Procedures](Rollback-Procedures)
+- **[Pre-Deployment Checklist](Pre-Deployment-Checklist)** ⭐ NEW
+  - Deployment Validation
+  - Next Steps
 
 ### Bootstrap & Setup
 - **[GitHub Integration](GitHub-Integration)**
@@ -88,8 +112,16 @@
 
 ### Progress & Tracking
 - [Session Progress](Session-Progress)
+- [Session History](Session-History) ⭐ NEW
 - [Documentation Index](Documentation-Index)
+
+### Customer Resources ⭐ NEW
+- **[Customer Setup Guide](Customer-Setup-Guide)** ⭐ NEW
+  - Getting Started
+  - Setup Instructions
+  - Quick Start Guide
 
 ---
 
-**Last Updated:** 2026-06-30
+**Last Updated:** 2026-06-30  
+**Migration Status:** ✅ COMPLETE - 62 docs consolidated into 7 new wiki pages
