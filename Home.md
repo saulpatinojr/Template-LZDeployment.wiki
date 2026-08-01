@@ -34,6 +34,49 @@ An Azure Landing Zone is a **preconfigured Azure environment** that follows ente
 
 ---
 
+## 📦 Repository Documentation (migrated 2026-08-01)
+
+The repository's `docs/` tree and session handoff material now live here. The
+repo keeps only `README.md`, `CHANGELOG.md`, `TODO.md`, `CLAUDE.md`,
+`USER-CHECKLIST.md`, and `docs/CROSS-DOMAIN-CONTRACTS.md` (the last two are
+mirrored below; the repo copies are canonical).
+
+### Build docs
+- **[Build-README](Build-README)** — index of the build documentation set
+- **[Build-Verification-Report](Build-Verification-Report)** — verification and next steps
+- **[Build-Critical-Path](Build-Critical-Path)** — build critical path and timeline
+- **[Build-Standards-Reference](Build-Standards-Reference)** — build standards reference
+- **[Deployment-Flow](Deployment-Flow)** — deployment flow architecture
+
+### Landing Zone Factory
+- **[Factory-Design](Factory-Design)** — factory architecture and the 41-entry risk register (risk IDs like AR3/BR2/GH1 cited in code comments are defined here)
+- **[Factory-Stage-7-Readiness](Factory-Stage-7-Readiness)** — workflow corpus
+- **[Factory-Stage-8-Readiness](Factory-Stage-8-Readiness)** — generated documentation corpus
+- **[Factory-Stage-9-Readiness](Factory-Stage-9-Readiness)** — bootstrap broker
+- **[Factory-Stage-10-Readiness](Factory-Stage-10-Readiness)** — scaffold builder
+- **[Factory-Stage-11-Readiness](Factory-Stage-11-Readiness)** — brownfield import generation
+- **[Factory-Stage-12-Readiness](Factory-Stage-12-Readiness)** — Factory CI
+- **[Factory-Stage-13-Readiness](Factory-Stage-13-Readiness)** — HCW dogfood instance
+- **[Factory-Stage-14-Readiness](Factory-Stage-14-Readiness)** — release evidence attestation
+
+### Webapp / static config generator
+- **[Webapp-Plan](Webapp-Plan)** — static configuration generator build plan
+- **[Quick-Start](Quick-Start)** — quick start for the static `.tfvars` generator
+- **[Static-Generator-Design](Static-Generator-Design)** — generator design
+- **[Static-Generator-Implementation](Static-Generator-Implementation)** — implementation guide
+- **[Testing-Static-Generator](Testing-Static-Generator)** — testing guide
+- **[Form-Migration-Guide](Form-Migration-Guide)** — current → official ALZ form migration
+- **[Phase-1-Prep-Stage-Inventory](Phase-1-Prep-Stage-Inventory)** — ALZ configuration inventory (generator research)
+- **[Phase-2-Build-Plan](Phase-2-Build-Plan)** — static generator rebuild plan
+- **[Expanded-Scope](Expanded-Scope)** — full configuration generator scope
+- **[Fix-Login-Error](Fix-Login-Error)** — login error fix note
+
+### Operations (mirrors — repo copies are canonical)
+- **[User-Checklist](User-Checklist)** — operator authentication, publication, and verification activities (canonical: repo root `USER-CHECKLIST.md`)
+- **[Cross-Domain-Contracts](Cross-Domain-Contracts)** — load-bearing cross-file contracts (canonical: repo `docs/CROSS-DOMAIN-CONTRACTS.md`)
+
+---
+
 ## 📚 Documentation Structure
 
 ### Planning & Architecture
@@ -96,5 +139,5 @@ An Azure Landing Zone is a **preconfigured Azure environment** that follows ente
 
 ---
 
-**Last Updated:** 2026-06-30  
+**Last Updated:** 2026-08-01 (repository `docs/` migrated to this wiki)  
 **Maintained by:** ALZ Deployment Team

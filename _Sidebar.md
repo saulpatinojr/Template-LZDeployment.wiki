@@ -115,6 +115,13 @@
 - [Session History](Session-History) ⭐ NEW
 - [Documentation Index](Documentation-Index)
 
+### Migrated Repo Docs (2026-08-01) ⭐ NEW
+- **[Build docs](Build-README)** — index
+- **[Factory design](Factory-Design)** + [Stage 7](Factory-Stage-7-Readiness)–[14](Factory-Stage-14-Readiness) readiness
+- **[Webapp plan](Webapp-Plan)** + generator docs
+- [User checklist (mirror)](User-Checklist)
+- [Cross-domain contracts (mirror)](Cross-Domain-Contracts)
+
 ### Customer Resources ⭐ NEW
 - **[Customer Setup Guide](Customer-Setup-Guide)** ⭐ NEW
   - Getting Started
