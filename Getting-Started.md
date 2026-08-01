@@ -1,161 +1,111 @@
-<!-- Getting Started Guide -->
+# Getting Started
 
-# Getting Started with Azure Landing Zone Deployment
+This page is step 1 of 4 in the **How to Get Started** guidebook.
+Next: [Credentials-Checklist](Credentials-Checklist) →
+[Bootstrap-Walkthrough](Bootstrap-Walkthrough) →
+[Generate-and-Deploy](Generate-and-Deploy).
 
-Welcome! This guide walks you through everything you need to know before starting your Azure Landing Zone deployment.
+> The earlier "Getting Started" content for the self-deploying 4-phase plan now
+> lives under Source Material — see [Phase-Roadmap](Phase-Roadmap) and
+> [Phase-1-Prerequisites](Phase-1-Prerequisites). This page describes the
+> current factory motion.
 
----
+## What this repository is
 
-## 📌 What You Need to Know First
+**HCW-Plan_LZDeployment is a Landing Zone Factory.** You use it once per
+customer to produce a brand-new, self-contained GitHub repository that deploys
+and then manages that customer's Azure landing zone (management groups,
+policies, hub network with firewall, management baseline, workload spokes).
+The factory copy you work in is disposable; the repository it generates is the
+long-lived deliverable.
 
-### Prerequisites
-Before beginning Phase 1, ensure you have:
+## Who this guide is for
 
-- ✅ **Azure Account** — At least 6 subscriptions available (or enough quota for auto-provisioning)
-- ✅ **GitHub Account** — With permissions to create/manage repositories
-- ✅ **GitHub Enterprise Cloud** (recommended) — For advanced OIDC federation features
-- ✅ **Entra ID (Azure AD)** — Admin access to create security groups and service principals
-- ✅ **Local Tools** — az CLI, gh CLI, git, Terraform 1.6+ (all installable via scripts)
-- ✅ **Owner/Contributor Access** — In your primary subscription for bootstrapping
+A single operator (L1 is fine) who has been given the client's credentials.
+You do not need any other person to complete the walkthrough — every approval
+gate you meet is one you approve yourself, using accounts from the
+[Credentials-Checklist](Credentials-Checklist).
 
-### Estimated Timeline
-- **Phase 0 (Planning):** ✅ COMPLETE — 4 hours
-- **Phase 1 (Prerequisites):** 🟡 READY — 11 hours (Mon-Fri)
-- **Phase 2 (Bootstrap):** ⚪ QUEUED — 2 weeks
-- **Phase 3 (Deployment):** ⚪ QUEUED — 2-4 weeks
-- **Total:** ~5-6 weeks to production-ready ALZ
+You need working knowledge of: running commands in a terminal, signing into
+web accounts, and copying files between folders. You do **not** need to write
+Terraform or read PowerShell.
 
-### Estimated Costs
-- **Baseline ALZ:** ~$4,100/month (hub, management, minimal workloads)
-- **Optional modules:** +$300-3,000/month (Defender, Sentinel, CMK)
-- **Terraform Cloud:** Free tier included (25 users)
+## The motion — one engagement, seven moves
 
----
+```
+1. FORK      CBTS forks (or copies) this repo to the client. The client owns that fork.
+2. CLONE +   The client clones the fork locally and runs the initiation:
+   INITIATE  tools, sign-ins, and the bootstrap that creates identities and OIDC.
+3. WIZARD    The operator runs the configuration wizard (site/), which creates the
+             customer's unique variables and saves them where the tooling reads them.
+4. GENERATE  The factory renders and scaffolds a NEW repository for the customer.
+5. DEPLOY    The landing zone deploys from that new repository, layer by layer.
+6. DISPOSE   Evidence is archived and the clone is deleted.
+7. REPEAT    Next customer, fresh clone.
+```
 
-## 🎯 The 4-Phase Model Explained
+Everything the factory creates is per-customer: identities, secrets,
+environments, configuration, the generated repository, and the Azure resources
+themselves. The disposal step ([Generate-and-Deploy](Generate-and-Deploy),
+section 6) tells you exactly what to delete and — just as important — what to
+keep.
 
-### Phase 0: Planning ✅ COMPLETE
-**What:** Decisions on naming, tagging, structure  
-**Who:** Architecture & decision-makers  
-**Duration:** 1 week  
-**Status:** ✅ Done — standards documented, ready to execute
+## What you need before you start
 
-### Phase 1: Prerequisites 🟡 READY (Starts July 1, 2026)
-**What:** Create subscriptions, RBAC groups, service principals, OIDC federation  
-**Who:** Platform admin + Azure admin  
-**Duration:** 1 week (11 hours hands-on)  
-**Blocking:** Must complete before Phase 2  
-**[Start Phase 1 →](Phase-1-Prerequisites)**
+Full details, with placeholders and where to get each item, are on the
+[Credentials-Checklist](Credentials-Checklist). In summary:
 
-### Phase 2: Bootstrap ⚪ QUEUED (After Phase 1)
-**What:** GitHub repo setup, CI/CD pipelines, Terraform backend  
-**Who:** Platform team + DevOps  
-**Duration:** 1-2 weeks  
-**Blocking:** Requires Phase 1 completion
+**Accounts**
+- A GitHub account that can create private repositories and administer the
+  client's fork.
+- Access to the client's Azure tenant with rights to create app registrations
+  (Entra) and to assign roles at the management-group root.
+- Optional: an HCP Terraform (Terraform Cloud) account, if the engagement uses
+  the HCP Terraform backend instead of Azure Storage.
 
-### Phase 3: Run ⚪ QUEUED (After Phase 2)
-**What:** Deploy actual platform resources via Terraform  
-**Who:** Platform team + workload teams  
-**Duration:** 2+ weeks  
-**Output:** Production-ready hub, management plane, workload subscriptions
+**Tools** (any OS; Windows, macOS, and Linux all work)
 
----
+| Tool | Minimum version | Check with |
+| --- | --- | --- |
+| PowerShell | 7.0 | `pwsh --version` |
+| Azure CLI (`az`) | 2.69.0 | `az version` |
+| GitHub CLI (`gh`) | 2.67.0 | `gh --version` |
+| Git | 2.43.0 | `git --version` |
+| Terraform | 1.9.0 | `terraform version` |
 
-## 🚀 Quick Links by Role
+The bootstrap script checks these versions for you and prints install
+instructions for anything missing — you can let it tell you what to fix.
 
-### 👨‍💼 Project Managers / Decision-Makers
-1. **Understand the big picture:** [Phase Roadmap](Phase-Roadmap)
-2. **Review costs:** [Subscriptions Layout](Subscriptions-Layout) (cost estimates)
-3. **Track progress:** [Session Progress](Session-Progress)
+**A modern web browser** — the configuration wizard is a local page
+(`site/index.html`); it makes no network calls and nothing you type leaves
+your machine until you export files.
 
-### 🔐 Security / Compliance Teams
-1. **Review RBAC model:** [RBAC & Access Control](RBAC-Access-Control)
-2. **Understand zero-password auth:** [OIDC Best Practices](OIDC-Best-Practices)
-3. **Review security layers:** [Architecture - Security Layers](Architecture)
-4. **GitHub hardening:** [GitHub Security](GitHub-Security)
+## What "done" looks like
 
-### 👨‍💻 Platform / DevOps Teams
-1. **Learn the deployment model:** [Phase Roadmap](Phase-Roadmap)
-2. **Review standards:** [Naming Convention](Naming-Convention) + [Tagging Strategy](Tagging-Strategy)
-3. **Phase 1 day-by-day:** [Phase 1 Prerequisites](Phase-1-Prerequisites)
-4. **Terraform workflow:** [Deployment Guide](Deployment-Guide)
+At the end of [Generate-and-Deploy](Generate-and-Deploy) you will have:
 
-### 🏃 Ready to Execute Phase 1?
-1. **Read:** [Phase 1 Prerequisites](Phase-1-Prerequisites) (10 min)
-2. **Understand tasks:** Each of the 4 Phase 1 tasks linked from that page
-3. **Start:** Follow the day-by-day guide
+- a private GitHub repository owned by the client, containing the rendered
+  landing-zone Terraform, workflows, and documentation;
+- the landing zone deployed into the client's Azure subscriptions, applied
+  layer by layer through gated pipelines;
+- evidence files (plans, audits, reports) archived to the client's records;
+- no factory clone left on your machine, and no leftover sign-in sessions.
 
----
+## Read this before trusting it in production
 
-## 📚 Key Concepts
+As of 2026-08-01 the factory is **v0.9.0** and its release gates are not all
+met: there is no recorded successful end-to-end pipeline run yet, and the live
+`pull_request` OIDC federated credential for this repository is a confirmed
+open blocker (login failure `AADSTS700213` on every pull request). The
+walkthrough tells you where you will hit these and how to resolve them for
+your engagement. The authoritative, phase-by-phase blocker list is
+[`PROD-TODO.md`](https://github.com/saulpatinojr/HCW-Plan_LZDeployment/blob/main/PROD-TODO.md)
+in the repository.
 
-### Hub-Spoke Network
-The ALZ uses a **hub-spoke topology:**
-- **Hub:** Central platform subscription with firewall, logging, VPN
-- **Spokes:** Workload subscriptions connected to hub for traffic routing
-- **Benefit:** Centralized security, scalable to 100+ workloads
+Also honest, so you can set expectations with the customer: the
+`keyvault-cmk` (customer-managed keys) and `sentinel-siem` (Sentinel) modules
+are **scaffolds** — the factory deliberately refuses to render them — and
+`defender-baseline` is not deployed automatically. Do not present these as
+live capabilities.
 
-**Read more:** [Architecture Overview](Architecture)
-
-### Management Groups
-Azure's hierarchical governance layer:
-- **Root:** Cloud Adoption Framework hierarchy
-- **Platform:** Management, connectivity, identity resources
-- **Workload:** Application teams' resources
-- **Sandbox:** Non-production, auto-cleanup after 30 days
-
-**Read more:** [Subscriptions Layout](Subscriptions-Layout)
-
-### Service Principals & OIDC
-**The zero-password way to deploy:**
-- GitHub Actions authenticate to Azure using OpenID Connect (OIDC)
-- No secrets stored in GitHub
-- Credentials are temporary, short-lived tokens
-- Scoped to specific GitHub branches/environments
-
-**Read more:** [OIDC Best Practices](OIDC-Best-Practices)
-
-### Resource Naming & Tagging
-**Every resource is named & tagged for:**
-- Automation (Terraform patterns)
-- Cost allocation (chargeback)
-- Compliance (audit trails)
-- Operations (resource discovery)
-
-**Read more:** [Naming Convention](Naming-Convention) | [Tagging Strategy](Tagging-Strategy)
-
----
-
-## ❓ Frequently Asked Questions
-
-**Q: Can we skip Phase 0?**  
-A: No. Phase 0 decisions (naming, tagging, structure) are prerequisites for Phases 1-3.
-
-**Q: How long does Phase 1 actually take?**  
-A: 11 hours of hands-on work across Mon-Fri. You can spread it over a week or compress to 2 days if needed.
-
-**Q: Can we run Phases in parallel?**  
-A: No. Each phase blocks the next:
-- Phase 1 → Phase 2 (GitHub/Terraform setup required)
-- Phase 2 → Phase 3 (backend + CI/CD required)
-
-**Q: What if we mess up?**  
-A: All changes are in Terraform state. We can rollback, destroy, and redeploy. See [Rollback Procedures](Rollback-Procedures).
-
-**Q: Is this Azure Verified Modules (AVM) compliant?**  
-A: Yes! All Terraform follows AVM standards for TFNFR4 (naming), best practices, and testability.
-
----
-
-## 📞 Need Help?
-
-- **Confused about the phases?** → [Phase Roadmap](Phase-Roadmap)
-- **Want to start Phase 1 NOW?** → [Phase 1 Prerequisites](Phase-1-Prerequisites)
-- **Something broke?** → [Incident Triage](Incident-Triage)
-- **Looking for a specific standard?** → Use search or [Documentation Index](Documentation-Index)
-
----
-
-**Next Step:** [Phase Roadmap](Phase-Roadmap) or jump straight to [Phase 1 Prerequisites](Phase-1-Prerequisites)
-
-**Last Updated:** 2026-06-30
+**Next: [Credentials-Checklist](Credentials-Checklist)**

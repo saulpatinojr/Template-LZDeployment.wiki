@@ -1,143 +1,145 @@
-# Azure Landing Zone Deployment
+# Azure Landing Zone Factory — Wiki
 
-Welcome to the **HCW Azure Landing Zone (ALZ)** deployment wiki. This comprehensive guide covers the complete deployment of a production-ready Azure landing zone following Microsoft Cloud Adoption Framework (CAF) best practices.
+This repository is a **Landing Zone Factory**: it produces a per-customer Azure
+landing-zone repository from a configuration you build in a wizard. The wiki has
+exactly two sections:
 
-## 🚀 Quick Start
-
-**New to this project?** Start here:
-1. **[Getting Started](Getting-Started)** — Overview and prerequisites
-2. **[Phase Roadmap](Phase-Roadmap)** — Understand the 4-phase deployment model
-3. **[Phase 1: Prerequisites](Phase-1-Prerequisites)** — Begin your deployment journey
-
----
-
-## 📋 What is an Azure Landing Zone?
-
-An Azure Landing Zone is a **preconfigured Azure environment** that follows enterprise-scale best practices. It provides:
-
-- ✅ **Secure foundation** — Hub-spoke network with perimeter security
-- ✅ **RBAC & governance** — Least-privilege access with Entra ID integration
-- ✅ **Compliance ready** — Tagging, cost allocation, audit logging
-- ✅ **Scalable architecture** — Support for multiple workloads and subscriptions
-- ✅ **Infrastructure-as-Code** — Terraform-based, version-controlled deployment
+1. **[How to Get Started](#how-to-get-started)** — the operator guidebook.
+   Follow it top to bottom to run one customer engagement end to end.
+2. **[Source Material](#source-material)** — every other document: factory
+   design records, stage readiness evidence, build docs, and historical
+   planning material.
 
 ---
 
-## 🎯 The 4-Phase Deployment Model
+## How to Get Started
 
-| Phase | Name | Focus | Duration |
-|-------|------|-------|----------|
-| **Phase 0** | Planning | Decisions, standards, naming/tagging | Week 1 |
-| **Phase 1** | Prerequisites | Subscriptions, RBAC, service principals, OIDC | Week 1-2 |
-| **Phase 2** | Bootstrap | GitHub setup, CI/CD, Terraform backend | Week 2-3 |
-| **Phase 3** | Run | Deploy platform components via Terraform | Week 3+ |
+Written for a single L1 operator who holds the client's credentials. No other
+people are required. Read the four pages in order:
 
----
+| Order | Page | What it covers |
+| --- | --- | --- |
+| 1 | **[Getting-Started](Getting-Started)** | What the factory is, the per-customer motion (fork → clone → initiate → wizard → generate → deploy → dispose), and the accounts and tools you need before you begin. |
+| 2 | **[Credentials-Checklist](Credentials-Checklist)** | Every account, credential, API, secret, and permission — each with a placeholder value, where to get it, and what it is for. |
+| 3 | **[Bootstrap-Walkthrough](Bootstrap-Walkthrough)** | Fork and clone, install and authenticate the CLIs, run the bootstrap (what it prompts for and what it creates: service principals, OIDC federated credentials, GitHub secrets and environments), verify OIDC, then run the configuration wizard and place its outputs. |
+| 4 | **[Generate-and-Deploy](Generate-and-Deploy)** | Discovery, the bootstrap broker, rendering the customer repository, scaffolding it to GitHub, the first deployment (plan → merge → apply per layer), and disposing of the clone afterwards. |
 
-## 📦 Repository Documentation (migrated 2026-08-01)
+Two companion documents live in the repository because tests and tools read
+them from disk (the wiki carries mirrors):
 
-The repository's `docs/` tree and session handoff material now live here. The
-repo keeps only `README.md`, `CHANGELOG.md`, `TODO.md`, `CLAUDE.md`,
-`USER-CHECKLIST.md`, and `docs/CROSS-DOMAIN-CONTRACTS.md` (the last two are
-mirrored below; the repo copies are canonical).
+- [`USER-CHECKLIST.md`](https://github.com/saulpatinojr/HCW-Plan_LZDeployment/blob/main/USER-CHECKLIST.md)
+  — the authoritative Stage 9–14 operator checklist (mirror:
+  [User-Checklist](User-Checklist)).
+- [`PROD-TODO.md`](https://github.com/saulpatinojr/HCW-Plan_LZDeployment/blob/main/PROD-TODO.md)
+  — the production-readiness backlog: known blockers and hardening items,
+  phase by phase.
 
-### Build docs
-- **[Build-README](Build-README)** — index of the build documentation set
-- **[Build-Verification-Report](Build-Verification-Report)** — verification and next steps
-- **[Build-Critical-Path](Build-Critical-Path)** — build critical path and timeline
-- **[Build-Standards-Reference](Build-Standards-Reference)** — build standards reference
-- **[Deployment-Flow](Deployment-Flow)** — deployment flow architecture
-
-### Landing Zone Factory
-- **[Factory-Design](Factory-Design)** — factory architecture and the 41-entry risk register (risk IDs like AR3/BR2/GH1 cited in code comments are defined here)
-- **[Factory-Stage-7-Readiness](Factory-Stage-7-Readiness)** — workflow corpus
-- **[Factory-Stage-8-Readiness](Factory-Stage-8-Readiness)** — generated documentation corpus
-- **[Factory-Stage-9-Readiness](Factory-Stage-9-Readiness)** — bootstrap broker
-- **[Factory-Stage-10-Readiness](Factory-Stage-10-Readiness)** — scaffold builder
-- **[Factory-Stage-11-Readiness](Factory-Stage-11-Readiness)** — brownfield import generation
-- **[Factory-Stage-12-Readiness](Factory-Stage-12-Readiness)** — Factory CI
-- **[Factory-Stage-13-Readiness](Factory-Stage-13-Readiness)** — HCW dogfood instance
-- **[Factory-Stage-14-Readiness](Factory-Stage-14-Readiness)** — release evidence attestation
-
-### Webapp / static config generator
-- **[Webapp-Plan](Webapp-Plan)** — static configuration generator build plan
-- **[Quick-Start](Quick-Start)** — quick start for the static `.tfvars` generator
-- **[Static-Generator-Design](Static-Generator-Design)** — generator design
-- **[Static-Generator-Implementation](Static-Generator-Implementation)** — implementation guide
-- **[Testing-Static-Generator](Testing-Static-Generator)** — testing guide
-- **[Form-Migration-Guide](Form-Migration-Guide)** — current → official ALZ form migration
-- **[Phase-1-Prep-Stage-Inventory](Phase-1-Prep-Stage-Inventory)** — ALZ configuration inventory (generator research)
-- **[Phase-2-Build-Plan](Phase-2-Build-Plan)** — static generator rebuild plan
-- **[Expanded-Scope](Expanded-Scope)** — full configuration generator scope
-- **[Fix-Login-Error](Fix-Login-Error)** — login error fix note
-
-### Operations (mirrors — repo copies are canonical)
-- **[User-Checklist](User-Checklist)** — operator authentication, publication, and verification activities (canonical: repo root `USER-CHECKLIST.md`)
-- **[Cross-Domain-Contracts](Cross-Domain-Contracts)** — load-bearing cross-file contracts (canonical: repo `docs/CROSS-DOMAIN-CONTRACTS.md`)
+> **Status honesty (2026-08-01)**: the factory is at v0.9.0. The release gates
+> in `factory-version.json` are **not** all met — there is no recorded
+> successful end-to-end deployment yet, and the live `pull_request` OIDC
+> credential is a known open blocker. Treat a first deployment as a
+> verification exercise, not a production cutover. The current blocker list is
+> in `PROD-TODO.md`.
 
 ---
 
-## 📚 Documentation Structure
+## Source Material
 
-### Planning & Architecture
-- **[Phase Roadmap](Phase-Roadmap)** — Complete 4-phase overview with timelines
-- **[Architecture](Architecture)** — Hub-spoke topology, security layers, scaling
-- **[Subscriptions Layout](Subscriptions-Layout)** — 6-subscription design, management groups, RBAC matrix
+Everything below predates or supports the guidebook. Pages marked
+**historical** describe the repository's earlier life as a self-deploying
+landing zone (before the factory conversion) and are kept for reference — do
+not follow them as instructions.
 
-### Standards & Best Practices
-- **[Naming Convention](Naming-Convention)** — Resource naming patterns (80+ types)
-- **[Tagging Strategy](Tagging-Strategy)** — 6 mandatory + 20 optional tags
-- **[RBAC & Access Control](RBAC-Access-Control)** — 7 Entra groups, least-privilege roles
+### Factory design and stage readiness (current)
 
-### Phase Execution
-- **[Phase 1: Prerequisites](Phase-1-Prerequisites)** — Day-by-day execution guide (11 hours)
-- **[Phase 2: Bootstrap](Phase-2-Bootstrap)** — 2-week deployment timeline
-- **[Deployment Guide](Deployment-Guide)** — Terraform workflow, 6 layers, rollback procedures
+- **[Factory-Design](Factory-Design)** — factory architecture and the 41-entry
+  risk register (risk IDs like AR3/BR2/GH1 cited in code comments are defined
+  here).
+- **[Factory-Stage-7-Readiness](Factory-Stage-7-Readiness)** — workflow corpus.
+- **[Factory-Stage-8-Readiness](Factory-Stage-8-Readiness)** — generated documentation corpus.
+- **[Factory-Stage-9-Readiness](Factory-Stage-9-Readiness)** — bootstrap broker.
+- **[Factory-Stage-10-Readiness](Factory-Stage-10-Readiness)** — scaffold builder.
+- **[Factory-Stage-11-Readiness](Factory-Stage-11-Readiness)** — brownfield import generation.
+- **[Factory-Stage-12-Readiness](Factory-Stage-12-Readiness)** — Factory CI.
+- **[Factory-Stage-13-Readiness](Factory-Stage-13-Readiness)** — HCW dogfood instance.
+- **[Factory-Stage-14-Readiness](Factory-Stage-14-Readiness)** — release evidence attestation.
 
-### Bootstrap & Setup
-- **[GitHub Integration](GitHub-Integration)** — OIDC federation, secrets, environments
-- **[OIDC Best Practices](OIDC-Best-Practices)** — Zero-password authentication patterns
+### Operations mirrors (repo copies are canonical)
 
-### Operations & Day-2
-- **[Daily Operations](Daily-Operations)** — Operational checklists and procedures
-- **[Incident Triage](Incident-Triage)** — Incident response playbook
-- **[Change Management](Change-Management)** — Change approval and deployment process
-- **[Compliance & Security](Compliance-Security)** — Security audit, GitHub hardening
-- **[Sandbox Lifecycle](Sandbox-Lifecycle)** — Cleanup and resource management
+- **[User-Checklist](User-Checklist)** — operator authentication, publication,
+  and verification activities (canonical: repo root `USER-CHECKLIST.md`; read
+  by the factory test suites).
+- **[Cross-Domain-Contracts](Cross-Domain-Contracts)** — load-bearing
+  cross-file contracts (canonical: repo `.claude/CROSS-DOMAIN-CONTRACTS.md`).
 
-### Completion & Status
-- **[Phase 0 Completion](Phase-0-Completion)** — Sign-off checklist
-- **[Phases 0-2 Summary](Phases-0-2-Summary)** — Progress overview
-- **[Session Progress](Session-Progress)** — Detailed progress tracking
+### Build documentation (reference)
+
+- **[Build-README](Build-README)** — index of the build documentation set.
+- **[Build-Critical-Path](Build-Critical-Path)** — build critical path and timeline.
+- **[Build-Standards-Reference](Build-Standards-Reference)** — build standards reference.
+- **[Build-Verification-Report](Build-Verification-Report)** — verification report and next steps.
+- **[Deployment-Flow](Deployment-Flow)** — deployment flow architecture.
+
+### Webapp / static config generator (reference; describes `frontend/` and the `site/` wizard's ancestry)
+
+- **[Webapp-Plan](Webapp-Plan)** — static configuration generator build plan.
+- **[Quick-Start](Quick-Start)** — quick start for the static `.tfvars` generator.
+- **[Static-Generator-Design](Static-Generator-Design)** — generator design.
+- **[Static-Generator-Implementation](Static-Generator-Implementation)** — implementation guide.
+- **[Testing-Static-Generator](Testing-Static-Generator)** — testing guide.
+- **[Form-Migration-Guide](Form-Migration-Guide)** — current → official ALZ form migration.
+- **[Phase-1-Prep-Stage-Inventory](Phase-1-Prep-Stage-Inventory)** — ALZ configuration inventory (generator research).
+- **[Phase-2-Build-Plan](Phase-2-Build-Plan)** — static generator rebuild plan.
+- **[Expanded-Scope](Expanded-Scope)** — full configuration generator scope.
+- **[Fix-Login-Error](Fix-Login-Error)** — login error fix note.
+
+### Architecture and standards (historical — self-deploy era; concepts still inform the factory templates)
+
+- **[Architecture](Architecture)** — hub-spoke topology, security layers, scaling.
+- **[Subscriptions-Layout](Subscriptions-Layout)** — 6-subscription design, management groups, RBAC matrix.
+- **[Naming-Convention](Naming-Convention)** — resource naming patterns (80+ types).
+- **[Tagging-Strategy](Tagging-Strategy)** — mandatory and optional tags, cost allocation.
+- **[RBAC-Access-Control](RBAC-Access-Control)** — Entra groups and least-privilege roles.
+- **[Service-Principals](Service-Principals)** — OIDC federation and the three-tier SP design.
+- **[Requirements](Requirements)** — RBAC and system requirements.
+- **[OIDC-Best-Practices](OIDC-Best-Practices)** — zero-password authentication patterns.
+- **[GitHub-Integration](GitHub-Integration)** — OIDC federation, secrets, environments.
+- **[GitHub-Security](GitHub-Security)** — GitHub hardening guidance.
+- **[AVM-Compliance](AVM-Compliance)** — Azure Verified Modules compliance guide.
+
+### Planning and phase records (historical — the pre-factory 4-phase deployment plan)
+
+- **[Phase-Roadmap](Phase-Roadmap)** — the original 4-phase deployment model.
+- **[Planning-Architecture](Planning-Architecture)** — unified roadmap, strategy, and architecture decisions.
+- **[Implementation-Tasks](Implementation-Tasks)** — implementation task breakdown.
+- **[Phase-0-Completion](Phase-0-Completion)** — Phase 0 sign-off checklist.
+- **[Phase-1-Prerequisites](Phase-1-Prerequisites)** — Phase 1 day-by-day execution guide.
+- **[Phase-2-Bootstrap](Phase-2-Bootstrap)** — Phase 2 bootstrap timeline.
+- **[Phases-0-2-Summary](Phases-0-2-Summary)** — progress overview.
+- **[Pre-Deployment-Checklist](Pre-Deployment-Checklist)** — pre-deployment validation (superseded by [User-Checklist](User-Checklist)).
+- **[Deployment-Guide](Deployment-Guide)** — Terraform workflow and rollback procedures (self-deploy era).
+- **[Customer-Setup-Guide](Customer-Setup-Guide)** — earlier customer setup guide (superseded by the How to Get Started section).
+- **[Quick-Reference](Quick-Reference)** — quick reference card (self-deploy era).
+
+### Day-2 operations (reference — written for the self-deploy era; adapt per generated repo)
+
+- **[Daily-Operations](Daily-Operations)** — operational checklists.
+- **[Incident-Triage](Incident-Triage)** — incident response playbook.
+- **[Change-Management](Change-Management)** — change approval and deployment process.
+- **[On-Call-Escalation](On-Call-Escalation)** — escalation matrix.
+- **[Sandbox-Lifecycle](Sandbox-Lifecycle)** — sandbox cleanup and resource management.
+
+### Session archives (historical)
+
+- **[Session-History](Session-History)** — session history and project summary.
+- **[Session-Progress](Session-Progress)** — detailed progress tracking.
 
 ---
 
-## ✅ Current Status
-
-- ✅ **Phase 0** — COMPLETE (Planning & standards finalized)
-- 🟡 **Phase 1** — READY TO START (Prerequisites ready for 2026-07-01)
-- ⚪ **Phase 2** — BLOCKED (Awaiting Phase 1 completion)
-- ⚪ **Phase 3** — BLOCKED (Awaiting Phase 2 completion)
-
----
-
-## 🔗 Key Resources
+## Key resources
 
 - **Repository:** [HCW-Plan_LZDeployment](https://github.com/saulpatinojr/HCW-Plan_LZDeployment)
-- **Microsoft CAF:** [Cloud Adoption Framework - Landing Zones](https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/)
-- **Azure Verified Modules:** [AVM Terraform Requirements](https://azure.github.io/Azure-Verified-Modules/indexes/terraform/)
-- **Azure Landing Zone Documentation:** [ALZ Documentation](https://azure.github.io/Azure-Landing-Zones/)
----
+- **Microsoft CAF:** [Cloud Adoption Framework — Landing Zones](https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/)
+- **Azure Verified Modules:** [AVM Terraform requirements](https://azure.github.io/Azure-Verified-Modules/indexes/terraform/)
 
-## 💡 Need Help?
-
-- **Just starting?** → [Getting Started](Getting-Started)
-- **Understanding the plan?** → [Phase Roadmap](Phase-Roadmap)
-- **Ready to execute Phase 1?** → [Phase 1 Prerequisites](Phase-1-Prerequisites)
-- **Troubleshooting?** → [Incident Triage](Incident-Triage)
-- **Looking for standards?** → [Standards & Best Practices](#standards--best-practices)
-
----
-
-**Last Updated:** 2026-08-01 (repository `docs/` migrated to this wiki)  
-**Maintained by:** ALZ Deployment Team
+**Last Updated:** 2026-08-01 (wiki restructured into How to Get Started + Source Material)
