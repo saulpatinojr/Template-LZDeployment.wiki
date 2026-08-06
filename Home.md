@@ -72,7 +72,7 @@ not follow them as instructions.
 - **[Cross-Domain-Contracts](Cross-Domain-Contracts)** — load-bearing
   cross-file contracts (canonical: repo `.claude/CROSS-DOMAIN-CONTRACTS.md`).
 
-### Build documentation (reference)
+### Build documentation (historical — June 2026 plan superseded by the factory conversion before execution; reviewed 2026-08-06)
 
 - **[Build-README](Build-README)** — index of the build documentation set.
 - **[Build-Critical-Path](Build-Critical-Path)** — build critical path and timeline.
@@ -80,7 +80,7 @@ not follow them as instructions.
 - **[Build-Verification-Report](Build-Verification-Report)** — verification report and next steps.
 - **[Deployment-Flow](Deployment-Flow)** — deployment flow architecture.
 
-### Webapp / static config generator (reference; describes `frontend/` and the `site/` wizard's ancestry)
+### Webapp / static config generator (historical — describes `frontend/`, the legacy generator, and the `site/` wizard's ancestry; reviewed 2026-08-06)
 
 - **[Webapp-Plan](Webapp-Plan)** — static configuration generator build plan.
 - **[Quick-Start](Quick-Start)** — quick start for the static `.tfvars` generator.
@@ -142,4 +142,4 @@ not follow them as instructions.
 - **Microsoft CAF:** [Cloud Adoption Framework — Landing Zones](https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/)
 - **Azure Verified Modules:** [AVM Terraform requirements](https://azure.github.io/Azure-Verified-Modules/indexes/terraform/)
 
-**Last Updated:** 2026-08-01 (wiki restructured into How to Get Started + Source Material)
+**Last Updated:** 2026-08-06 (build and generator source material content-reviewed against the repository and bannered)

@@ -1,5 +1,7 @@
 # HCW Build Standards Reference
 
+> **⚠ PARTIALLY HISTORICAL — reviewed against the repository 2026-08-06.** The Terraform/AVM half remains a usable reference. Every Bicep section is inapplicable: the repository is Terraform-only, pinned azurerm `~> 5.0` (see repo `factory/ci/Test-ProviderConstraints.ps1`).
+
 **Purpose**: Quick reference for Terraform (AVM) and Bicep (Microsoft Learn) standards when implementing Phases 1-5.
 
 ---

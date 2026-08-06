@@ -1,5 +1,7 @@
 # Static Generator — Implementation Guide
 
+> **⚠ HISTORICAL — reviewed against the repository 2026-08-06.** Implementation guide for `frontend/`, the legacy generator, as originally built. `site/` is the primary path (repo `frontend/README.md`).
+
 **What to build**: Pure HTML/JavaScript configuration generator (no backend)  
 **Effort**: 6-8 hours  
 **Output**: `.tfvars` file that user downloads and feeds to Terraform

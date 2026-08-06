@@ -1,5 +1,7 @@
 # Testing the Static Generator
 
+> **⚠ HISTORICAL — reviewed against the repository 2026-08-06.** Testing guide for `frontend/`, the legacy generator. The current wizard (`site/`) has an automated suite: `factory/tests/test.js`.
+
 **What was built**: Static HTML/JavaScript configuration generator that creates `.tfvars` files in-browser (no backend needed).
 
 ---

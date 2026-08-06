@@ -1,5 +1,7 @@
 # Expanded Scope: Full Configuration Generator
 
+> **⚠ HISTORICAL — reviewed against the repository 2026-08-06.** Describes scope growth of `frontend/`, the legacy generator. `site/` is the primary path; `frontend/` is retained as legacy (see repo `frontend/README.md`).
+
 **You were right!** The generator now covers much more than just modules.
 
 ---

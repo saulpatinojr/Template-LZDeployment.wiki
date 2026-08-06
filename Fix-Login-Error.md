@@ -1,5 +1,7 @@
 # Fix: Login Error
 
+> **⚠ HISTORICAL — reviewed against the repository 2026-08-06.** The MSAL code this fix made optional was later removed entirely — `frontend/` today contains no authentication code at all. Nothing here applies to the current page.
+
 **Issue**: "Error: Login failed: Cannot read properties of undefined (reading 'loginPopup')"
 
 **Root Cause**: MSAL authentication was failing during initialization, blocking access to the form.

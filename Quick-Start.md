@@ -1,5 +1,7 @@
 # Quick Start: Static .tfvars Generator
 
+> **⚠ HISTORICAL — reviewed against the repository 2026-08-06.** This quick start covers `frontend/`, the legacy generator. For the current, primary path open `site/index.html` — the 15-step factory wizard (repo README.md).
+
 **What you have**: A fully functional HTML/JavaScript tool that generates Terraform configuration files.
 
 **Time to test**: 5 minutes

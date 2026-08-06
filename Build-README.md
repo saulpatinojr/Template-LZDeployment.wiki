@@ -1,5 +1,7 @@
 # HCW Landing Zone Platform — Build Documentation
 
+> **⚠ HISTORICAL — reviewed against the repository 2026-08-06.** Describes a June 2026 build plan (React + Node.js webapp, Bicep, 6-week schedule) that was superseded by the Landing Zone Factory conversion before it started — the repository contains no React, no Node backend, and no Bicep. Kept as planning history; do not follow as instructions. Current model: the repo README.md.
+
 ## Overview
 
 This directory contains comprehensive build documentation for the HCW Landing Zone Platform, a 6-week, 155-195 hour initiative spanning infrastructure-as-code (Terraform + Bicep), web application development (React + Node.js), and security hardening.

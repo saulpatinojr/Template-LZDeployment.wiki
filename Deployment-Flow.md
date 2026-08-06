@@ -1,5 +1,7 @@
 # HCW Landing Zone — Deployment Flow Architecture
 
+> **⚠ HISTORICAL — reviewed against the repository 2026-08-06.** The "65% implemented / backend missing" framing describes a planned backend that was deliberately never built. The shipped flow is: `site/` wizard → discovery → broker → renderer → scaffold, generating a per-customer repository (repo README.md, PROD-TODO.md).
+
 **Purpose**: Map the complete flow from user selection to deployed landing zone.
 
 **Current Status**: 65% implemented (frontend UI + GitHub workflow exist, backend missing)

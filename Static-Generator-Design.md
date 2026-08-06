@@ -1,5 +1,7 @@
 # HCW Landing Zone — Static HTML CSV Generator
 
+> **⚠ HISTORICAL — reviewed against the repository 2026-08-06.** The core premise here — CSV output — never shipped; the generator emits `.tfvars` files, and `site/` has since become the primary path. Kept as design ancestry.
+
 **Purpose**: One-shot CLI-like tool: user fills form in browser → downloads CSV → passes to Terraform/GitHub Actions
 
 **Architecture**: Pure HTML/CSS/JavaScript (no backend needed)  

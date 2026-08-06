@@ -1,5 +1,7 @@
 # Build Verification & Next Steps - HCW Landing Zone Platform
 
+> **⚠ HISTORICAL — reviewed against the repository 2026-08-06.** A 2026-06-30 pre-build snapshot of a TODO structure that no longer exists; the phases it assesses were superseded by the factory conversion. Kept as history.
+
 **Date**: 2026-06-30  
 **Status**: Pre-Build Assessment  
 **Scope**: Review TODO phases and verified module/infrastructure requirements

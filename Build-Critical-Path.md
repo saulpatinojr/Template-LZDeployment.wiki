@@ -1,5 +1,7 @@
 # Build Critical Path & Timeline
 
+> **⚠ HISTORICAL — reviewed against the repository 2026-08-06.** The critical path and timeline for the June 2026 build initiative, which was superseded by the Landing Zone Factory conversion before execution. Dates, effort estimates, and decision gates here were never carried out as written.
+
 **Document Purpose**: Track critical path dependencies, blockers, and decision gates before executing any build work.
 
 **Current Date**: 2026-06-30  
