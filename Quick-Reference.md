@@ -201,7 +201,7 @@ terraform destroy -auto-approve
 
 ## 🔗 Key Links
 
-- **Repo:** [HCW-Plan_LZDeployment](https://github.com/saulpatinojr/HCW-Plan_LZDeployment)
+- **Repo:** [HCW-Plan_LZDeployment](https://github.com/HybridCloudWorks/Template-LZDeployment)
 - **Microsoft CAF:** [Cloud Adoption Framework](https://learn.microsoft.com/azure/cloud-adoption-framework/)
 - **Azure Verified Modules:** [AVM Terraform](https://azure.github.io/Azure-Verified-Modules/)
 

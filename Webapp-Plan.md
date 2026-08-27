@@ -40,7 +40,7 @@ This intentionally replaced an earlier, unfinished direction that assumed a Node
 | Landing Zones/Corp | 5 |
 | Specialized | 2 |
 
-**Open item**: this list has not yet been cross-checked against the actual policy definitions implemented in `terraform/modules/policy-baseline/` — some generator toggles may not correspond to a real Terraform policy, and some real policies may not be exposed as a toggle. See [TODO.md](https://github.com/saulpatinojr/HCW-Plan_LZDeployment/blob/main/TODO.md) Phase 3.
+**Open item**: this list has not yet been cross-checked against the actual policy definitions implemented in `terraform/modules/policy-baseline/` — some generator toggles may not correspond to a real Terraform policy, and some real policies may not be exposed as a toggle. See [TODO.md](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/TODO.md) Phase 3.
 
 ## Known Gaps / Next Steps
 
@@ -49,4 +49,4 @@ This intentionally replaced an earlier, unfinished direction that assumed a Node
 - [ ] Host the page somewhere reachable (GitHub Pages) instead of requiring a local file open
 - [ ] Write a short end-user guide (fill form → download → where the file goes)
 
-Full task list tracked in [TODO.md](https://github.com/saulpatinojr/HCW-Plan_LZDeployment/blob/main/TODO.md) Phase 3.
+Full task list tracked in [TODO.md](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/TODO.md) Phase 3.

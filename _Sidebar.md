@@ -8,7 +8,7 @@
 
 Companions (repo canonical):
 - [User Checklist (mirror)](User-Checklist)
-- [PROD-TODO backlog](https://github.com/saulpatinojr/HCW-Plan_LZDeployment/blob/main/PROD-TODO.md)
+- [PROD-TODO backlog](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/TODO.md)
 
 ### Source Material
 

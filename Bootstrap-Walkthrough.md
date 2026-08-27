@@ -12,7 +12,7 @@ and the customer's configuration exported from the wizard.
 The client must **own** their copy of this repository.
 
 1. Signed in as the client's GitHub account, open
-   `https://github.com/saulpatinojr/HCW-Plan_LZDeployment` and use **Fork**
+   `https://github.com/HybridCloudWorks/Template-LZDeployment` and use **Fork**
    (or, preferably for confidentiality, create a **private** copy:
    `gh repo create <client-org>/<repo-name> --private` and push this
    repository's contents to it — a fork of a public repository is always

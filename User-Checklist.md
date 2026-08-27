@@ -1,4 +1,4 @@
-> **Mirror only — the canonical copy lives in the repository root at [`USER-CHECKLIST.md`](https://github.com/saulpatinojr/HCW-Plan_LZDeployment/blob/main/USER-CHECKLIST.md).** The factory test suites (Test-Scaffold/CI/Import/Dogfood/Release) read and assert against the repo copy; edit it there, not here.
+> **Mirror only — the canonical copy lives in the repository root at [`USER-CHECKLIST.md`](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/docs/USER-CHECKLIST.md).** The factory test suites (Test-Scaffold/CI/Import/Dogfood/Release) read and assert against the repo copy; edit it there, not here.
 
 # Stage 9–14 User Checklist
 

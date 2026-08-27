@@ -41,7 +41,7 @@ This directory contains comprehensive build documentation for the HCW Landing Zo
    - **Reading time**: 30-45 min (skim sections as needed)
    - **For**: Developers, infrastructure engineers
 
-4. **[TODO.md](https://github.com/saulpatinojr/HCW-Plan_LZDeployment/blob/main/TODO.md)**
+4. **[TODO.md](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/TODO.md)**
    - Master TODO list with all tasks
    - Phase 0-5 detailed subtasks
    - Progress tracking table

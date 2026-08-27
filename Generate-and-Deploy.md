@@ -12,7 +12,7 @@ what it would do, review the plan file it writes, then run it again with
 `-Apply`.
 
 Throughout, the per-stage authoritative checklist is the repository's
-[`USER-CHECKLIST.md`](https://github.com/saulpatinojr/HCW-Plan_LZDeployment/blob/main/USER-CHECKLIST.md)
+[`USER-CHECKLIST.md`](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/docs/USER-CHECKLIST.md)
 — this page is the narrative version of it.
 
 ## 1. Discovery (read-only readiness check)

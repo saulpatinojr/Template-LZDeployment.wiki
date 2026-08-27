@@ -33,16 +33,35 @@ Terraform or read PowerShell.
 ## The motion — one engagement, seven moves
 
 ```
-1. FORK      CBTS forks (or copies) this repo to the client. The client owns that fork.
-2. CLONE +   The client clones the fork locally and runs the initiation:
-   INITIATE  tools, sign-ins, and the bootstrap that creates identities and OIDC.
-3. WIZARD    The operator runs the configuration wizard (site/), which creates the
-             customer's unique variables and saves them where the tooling reads them.
-4. GENERATE  The factory renders and scaffolds a NEW repository for the customer.
+1. COPY      Take a copy of this repo — a clone, a fork, or a downloaded
+             archive. The motion works from any of them; nothing requires a
+             GitHub-side fork.
+2. INITIATE  Run the initiation on your own machine: tools, sign-ins, and the
+             broker that creates identities and OIDC federation.
+3. WIZARD    Run the configuration wizard (site/), which produces
+             lz-config.json — the contract the whole pipeline runs on.
+4. GENERATE  The factory renders and scaffolds a NEW repository for the
+             customer. That repository is the deliverable.
 5. DEPLOY    The landing zone deploys from that new repository, layer by layer.
-6. DISPOSE   Evidence is archived and the clone is deleted.
-7. REPEAT    Next customer, fresh clone.
+6. DISPOSE   Evidence is archived and this copy is deleted.
+7. REPEAT    Next customer, fresh copy.
 ```
+
+> **Two corrections to the older wording above (2026-08-27).**
+> **(a) It is not a fork.** The copy may be a plain clone or a downloaded
+> archive with no GitHub-side representation at all
+> ([decision 0004](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/docs/decisions/0004-factory-copy-is-a-disposable-installer.md)) —
+> never write a step that assumes a fork exists.
+> **(b) There is no third-party consultancy in the motion.** The earlier text
+> named an intermediary performing the copy on a client's behalf; that premise
+> was corrected at
+> [decision 0010](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/docs/decisions/0010-generated-repo-ownership-policy.md).
+> **The operator runs it on their own machine, under their own `gh` and `az`
+> sessions** — which is what makes the tenant-confirmation step load-bearing.
+>
+> This copy is a **disposable installer**, not an asset anyone governs: it is
+> used once and deleted. The *generated* repository is what gets hardened, and
+> the broker already does that.
 
 Everything the factory creates is per-customer: identities, secrets,
 environments, configuration, the generated repository, and the Azure resources
@@ -57,7 +76,9 @@ Full details, with placeholders and where to get each item, are on the
 
 **Accounts**
 - A GitHub account that can create private repositories and administer the
-  client's fork.
+  **generated** repository (the deliverable). Ownership follows
+  [decision 0010](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/docs/decisions/0010-generated-repo-ownership-policy.md):
+  an organization you control, with `ownershipModel: organization`.
 - Access to the client's Azure tenant with rights to create app registrations
   (Entra) and to assign roles at the management-group root.
 - Optional: an HCP Terraform (Terraform Cloud) account, if the engagement uses
@@ -99,7 +120,7 @@ met: there is no recorded successful end-to-end pipeline run yet, and the live
 open blocker (login failure `AADSTS700213` on every pull request). The
 walkthrough tells you where you will hit these and how to resolve them for
 your engagement. The authoritative, phase-by-phase blocker list is
-[`PROD-TODO.md`](https://github.com/saulpatinojr/HCW-Plan_LZDeployment/blob/main/PROD-TODO.md)
+[`TODO.md`](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/TODO.md)
 in the repository.
 
 Also honest, so you can set expectations with the customer: the

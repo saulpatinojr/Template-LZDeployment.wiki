@@ -19,7 +19,7 @@ people are required. Read the four pages in order:
 
 | Order | Page | What it covers |
 | --- | --- | --- |
-| 1 | **[Getting-Started](Getting-Started)** | What the factory is, the per-customer motion (fork → clone → initiate → wizard → generate → deploy → dispose), and the accounts and tools you need before you begin. |
+| 1 | **[Getting-Started](Getting-Started)** | What the factory is, the per-customer motion (copy → initiate → wizard → generate → deploy → dispose), and the accounts and tools you need before you begin. |
 | 2 | **[Credentials-Checklist](Credentials-Checklist)** | Every account, credential, API, secret, and permission — each with a placeholder value, where to get it, and what it is for. |
 | 3 | **[Bootstrap-Walkthrough](Bootstrap-Walkthrough)** | Fork and clone, install and authenticate the CLIs, run the bootstrap (what it prompts for and what it creates: service principals, OIDC federated credentials, GitHub secrets and environments), verify OIDC, then run the configuration wizard and place its outputs. |
 | 4 | **[Generate-and-Deploy](Generate-and-Deploy)** | Discovery, the bootstrap broker, rendering the customer repository, scaffolding it to GitHub, the first deployment (plan → merge → apply per layer), and disposing of the clone afterwards. |
@@ -27,23 +27,47 @@ people are required. Read the four pages in order:
 Two companion documents live in the repository because tests and tools read
 them from disk (the wiki carries mirrors):
 
-- [`USER-CHECKLIST.md`](https://github.com/saulpatinojr/HCW-Plan_LZDeployment/blob/main/USER-CHECKLIST.md)
+- [`USER-CHECKLIST.md`](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/docs/USER-CHECKLIST.md)
   — the authoritative Stage 9–14 operator checklist (mirror:
   [User-Checklist](User-Checklist)).
-- [`PROD-TODO.md`](https://github.com/saulpatinojr/HCW-Plan_LZDeployment/blob/main/PROD-TODO.md)
+- [`TODO.md`](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/TODO.md)
   — the production-readiness backlog: known blockers and hardening items,
   phase by phase.
 
-> **Status honesty (2026-08-01)**: the factory is at v0.9.0. The release gates
-> in `factory-version.json` are **not** all met — there is no recorded
-> successful end-to-end deployment yet, and the live `pull_request` OIDC
-> credential is a known open blocker. Treat a first deployment as a
-> verification exercise, not a production cutover. The current blocker list is
-> in `PROD-TODO.md`.
+> **Status honesty (updated 2026-08-27)**: the factory is at **v0.11.0**. The
+> five release gates in `factory-version.json` are **not** all met, so treat a
+> first deployment as a verification exercise, not a production cutover. The
+> end-to-end generation proof has passed on GitHub-hosted runners for both
+> topologies; `oidcTokenExchangeVerifiedLive` still lacks evidence until a
+> first real instantiation runs. The current blocker list is in
+> [`REVIEW.md`](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/REVIEW.md)
+> (six open entries) and [`TODO.md`](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/TODO.md).
 
 ---
 
 ## Source Material
+
+> ## ⚠ This wiki predates the generator-only refactor
+>
+> The wiki was last restructured **2026-08-01**. On **2026-08-15** the
+> repository was refactored to be a **generator only**
+> ([ADR 0013](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/docs/decisions/0013-generator-only-avm-architecture.md)):
+> the bespoke `terraform/live/` and `terraform/modules/` trees, the numbered
+> workflows (`010-terraform-init.yml`, `020-rbac-validation.yml`), and the
+> self-deploying Stage 13 dogfood were **all deleted**. The factory now emits
+> three AVM-referencing layers into a generated repository and deploys nothing
+> itself.
+>
+> **Consequence for every page below**: any page naming `terraform/live/*`,
+> `terraform/modules/*`, the numbered workflows, or the dogfood is describing
+> a structure that no longer exists. Read it as history, not instruction.
+>
+> The authoritative current sources live in the repository, not here:
+> [`README.md`](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/README.md),
+> [`TODO.md`](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/TODO.md),
+> [`REVIEW.md`](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/REVIEW.md),
+> [`docs/decisions/`](https://github.com/HybridCloudWorks/Template-LZDeployment/tree/main/docs/decisions),
+> and [`docs/runbooks/go-live-opening.md`](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/docs/runbooks/go-live-opening.md).
 
 Everything below predates or supports the guidebook. Pages marked
 **historical** describe the repository's earlier life as a self-deploying
@@ -138,7 +162,7 @@ not follow them as instructions.
 
 ## Key resources
 
-- **Repository:** [HCW-Plan_LZDeployment](https://github.com/saulpatinojr/HCW-Plan_LZDeployment)
+- **Repository:** [HCW-Plan_LZDeployment](https://github.com/HybridCloudWorks/Template-LZDeployment)
 - **Microsoft CAF:** [Cloud Adoption Framework — Landing Zones](https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/)
 - **Azure Verified Modules:** [AVM Terraform requirements](https://azure.github.io/Azure-Verified-Modules/indexes/terraform/)
 

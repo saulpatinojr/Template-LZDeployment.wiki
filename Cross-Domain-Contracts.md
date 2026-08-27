@@ -1,4 +1,4 @@
-> **Mirror only — the canonical copy lives in the repository at [`.claude/CROSS-DOMAIN-CONTRACTS.md`](https://github.com/saulpatinojr/HCW-Plan_LZDeployment/blob/main/.claude/CROSS-DOMAIN-CONTRACTS.md).** Agents and CLAUDE.md read it from disk at runtime; edit it there, not here.
+> **Mirror only — the canonical copy lives in the repository at [`.claude/CROSS-DOMAIN-CONTRACTS.md`](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/.claude/CROSS-DOMAIN-CONTRACTS.md).** Agents and CLAUDE.md read it from disk at runtime; edit it there, not here.
 
 # Cross-Domain Contracts
 
