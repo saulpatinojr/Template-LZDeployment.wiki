@@ -1,6 +1,15 @@
-> **Mirror only — the canonical copy lives in the repository root at [`USER-CHECKLIST.md`](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/docs/USER-CHECKLIST.md).** The factory test suites (Test-Scaffold/CI/Import/Dogfood/Release) read and assert against the repo copy; edit it there, not here.
+# User Checklist
 
-# Stage 9–14 User Checklist
+> **Mirror of [`docs/USER-CHECKLIST.md`](https://github.com/HybridCloudWorks/Template-LZDeployment/blob/main/docs/USER-CHECKLIST.md) — the repository is the source of truth.**
+>
+> Synced 2026-08-28 from `1d96750`, the commit that last changed the source. Tests and tooling read the repository copy from
+> disk, so if the two ever disagree, **the repository wins** — treat any difference
+> here as drift and re-sync rather than editing this page.
+>
+> This page was previously a stale snapshot from 2026-08-01: it predated the
+> generator-only refactor and had drifted badly (this one was 123 lines against
+> the repository's 371). Every claim in the source was re-verified file by file
+> before this sync.
 
 The Stage 9 broker is implemented and merged as code only. No live Azure,
 Entra, GitHub administration, or HCP Terraform mutation was executed while
@@ -9,8 +18,9 @@ building it.
 The Stage 10 scaffold builder is also implemented as code only. No customer
 repository was created, overwritten, committed, or pushed while building it.
 
-The Stage 11 brownfield generator was implemented without running discovery,
-Terraform, import commands, plans, or state operations.
+The Stage 11 brownfield import generator was removed by
+[ADR 0018](decisions/0018-brownfield-exclude-and-create.md): brownfield is
+exclude-and-create, and integrating existing deployments is out of scope.
 
 The Stage 12 Factory CI workflow and runner were implemented without executing
 the local validation corpus in this environment.
@@ -21,19 +31,43 @@ a render, Terraform plan/apply, Azure login, OIDC exchange, or state operation.
 The Stage 14 release-readiness workflow and evaluator were implemented without
 downloading or validating live evidence in this environment.
 
+The post-render validation gate (`validate-render.ps1`) is implemented as
+code; no customer render was validated or published while building it.
+
 ## Required variables and authentication
 
+- [ ] Confirm the GitHub owner follows the ratified ownership policy
+  ([decision 0010](decisions/0010-generated-repo-ownership-policy.md)):
+  `github.ownerName` is an organization the operator controls with
+  `ownershipModel: organization`, the org exists before bootstrap, and its
+  plan tier supports the protected environments and branch protection the
+  broker sets. Readiness check R09 fails on a model/account-type mismatch.
 - [ ] Export `LZ_CONFIG_PATH` with the path to the approved `lz-config.json`.
 - [ ] Export `LZ_DISCOVERY_PATH` with the path to the matching
   `discovery-inventory.json`.
 - [ ] Export `LZ_BOOTSTRAP_OUTPUT` to a protected local evidence directory.
 - [ ] Authenticate Azure CLI to the configured tenant with app-registration,
   federated-credential, RBAC, and backend permissions.
-- [ ] Authenticate GitHub CLI with repository administration, Actions,
-  environments, variables/secrets, and branch-protection permissions.
+- [ ] Authenticate to GitHub through ONE of the delivery-auth paths
+  (checked in this order by `Initialize-LzDeliveryAuth`):
+  - **GitHub App (preferred for automated delivery):** export
+    `LZ_GITHUB_APP_ID`, `LZ_GITHUB_APP_INSTALLATION_ID`, and
+    `LZ_GITHUB_APP_PRIVATE_KEY_PATH`. Required App permissions:
+    Contents Read & write, Pull requests Read & write, Metadata Read —
+    plus Administration Read & write only if the App must CREATE the
+    generated repository. Protect the generated repo's default branch with
+    a ruleset so the App delivers regenerations through pull requests.
+  - **Fine-grained PAT:** export `GH_TOKEN` with the same permission set
+    (or a classic token with the `repo` scope).
+  - **Interactive `gh` session:** `gh auth login` with repository
+    administration, Actions, environments, variables/secrets, and
+    branch-protection permissions (decision 0004's client-runs-it-locally
+    model).
 - [ ] For HCP Terraform, export `TFE_TOKEN` from a secure secret source.
 - [ ] Optionally export `LZ_REQUIRED_STATUS_CHECKS` as a comma-separated list;
-  the default is `qlty check`.
+  the default is `repository-scan` — the generated corpus's Security Scan
+  check, the only generated check that reports on every pull request with no
+  path filter.
 
 ## Review before mutation
 
@@ -42,12 +76,20 @@ downloading or validating live evidence in this environment.
   exception.
 - [ ] Run `pwsh ./bootstrap-broker.ps1` without `-Apply` and review
   `bootstrap-plan.json`.
-- [ ] Confirm every plan identity is Reader-only.
-- [ ] Confirm workload apply identities are Contributor-only at their declared
-  subscription scopes and the bootstrap apply identity has only the required
-  management-group/policy roles at the configured root.
+- [ ] Confirm `identity.cicdIdentityModel` is the intended model: `minimal`
+  (default — one shared plan and one shared apply identity) or
+  `per-environment` (a plan/apply pair per unique environment).
+- [ ] Confirm every plan identity is read-only: Reader (at the management-group
+  root in the minimal model), plus Storage Blob Data Reader on the state
+  storage account for azurerm backends — no other roles.
+- [ ] Confirm apply-identity roles match the model: Contributor at declared
+  subscription scopes only (the minimal model's shared identity carries the
+  deduplicated union), the management-group/policy roles (Management Group
+  Contributor + Resource Policy Contributor) only at the configured root, and
+  Storage Blob Data Contributor on the state account for azurerm backends.
 - [ ] Confirm subjects are exactly `pull_request` or
-  `environment:<environment>` and contain no wildcard.
+  `environment:<environment>` and contain no wildcard (a minimal-model apply
+  record lists one `environment:<name>` subject per environment).
 - [ ] Confirm backend names, HCP organization/workspace prefix, environments,
   and branch-protection settings.
 
@@ -74,6 +116,37 @@ downloading or validating live evidence in this environment.
 - Client secrets.
 - Storage account keys.
 
+## Post-render validation gate variables
+
+- [ ] Export `LZ_RENDERED_PATH` with the renderer output directory to
+  validate (shared with the Stage 10 scaffold).
+- [ ] Export `LZ_VALIDATE_EVIDENCE` to a protected evidence directory outside
+  the rendered tree; `validate-report.json` and the per-gate logs are written
+  there.
+- [ ] Set `LZ_VALIDATE_STRICT=true` for engagement runs so a missing optional
+  tool (tflint; checkov/tfsec/trivy) fails the gate instead of recording a
+  skip.
+- [ ] Use `LZ_VALIDATE_SKIP_LINT=true` or `LZ_VALIDATE_SKIP_SECURITY_SCAN=true`
+  only with a documented owner-approved exception; the explicit operator skip
+  is recorded in `validate-report.json`.
+- [ ] Use `LZ_SCAFFOLD_ALLOW_UNVALIDATED=true` only with a documented
+  owner-approved exception; scaffold apply otherwise refuses a missing,
+  failed, or stale `validate-report.json` and the override is recorded in
+  `scaffold-audit.json`.
+
+## Post-render validation run
+
+- [ ] Run `pwsh ./validate-render.ps1` (or `./validate-render.sh`) after every
+  render and before scaffold apply. The gate is read-only against the rendered
+  tree: `terraform init` runs in an isolated scratch copy so the tree stays
+  byte-identical for the scaffold's inventory verification.
+- [ ] Ensure `terraform` (>= 1.9.0 per `factory-version.json`) is on PATH and
+  the registry is reachable; V02–V04 fail closed without it.
+- [ ] Confirm `validate-report.json` records `overallStatus: pass`, and review
+  the reason for every skipped gate before proceeding.
+- [ ] Preserve `validate-report.json` and the `logs/` directory as engagement
+  evidence beside the scaffold plan/audit files.
+
 ## Stage 10 scaffold variables
 
 - [ ] Export `LZ_RENDERED_PATH` with the reviewed renderer output directory.
@@ -94,6 +167,9 @@ downloading or validating live evidence in this environment.
 
 - [ ] Run `pwsh ./scaffold-copy.ps1` without `-Apply`; it is plan-only by
   default.
+- [ ] Run `./validate-render.ps1` against `LZ_RENDERED_PATH` before apply;
+  scaffold apply requires a passing `validate-report.json` whose
+  `manifestSha256` matches the current render.
 - [ ] Review `scaffold-plan.json`, including repository slug, visibility,
   branch, manifest SHA-256, exact file inventory, and remote URL.
 - [ ] Confirm the rendered tree contains exactly the files declared by
@@ -117,48 +193,33 @@ downloading or validating live evidence in this environment.
 - [ ] Open and approve the generated repository's first pull request checks
   before any landing-zone apply.
 
-## Stage 11 brownfield variables
+## Stage 11 brownfield — exclude and create (ADR 0018)
 
-- [ ] Confirm `deploymentStrategy.mode` is `brownfield`.
-- [ ] Export `LZ_DISCOVERY_PATH` with a fresh, conclusive, read-only
-  `discovery-inventory.json`.
-- [ ] Export `LZ_BROWNFIELD_CLASSIFICATIONS` with the operator-reviewed
-  classification file.
-- [ ] Export `LZ_RENDERED_PATH` with the renderer output that Stage 11 may
-  augment and Stage 10 will subsequently scaffold.
-- [ ] Export `LZ_IMPORT_EVIDENCE` to a protected evidence directory.
-- [ ] Use `LZ_IMPORT_ALLOW_STALE=true` only with a documented owner-approved
-  exception; the inventory SHA-256 pin is enforced by default.
+- [ ] Confirm `deploymentStrategy.mode` is `brownfield` and that
+  `deploymentStrategy.brownfield.excludedSubscriptionIds` lists every
+  pre-existing subscription this landing zone must never touch. Excluded
+  subscriptions are never placed in the new management-group hierarchy,
+  never receive RBAC, and never see policy from this landing zone.
+- [ ] Confirm no excluded subscription ID appears in any
+  `azure.subscriptions` slot; render guard G26 blocks such a configuration.
+- [ ] Review the read-only discovery policy inventory for tenant-scope
+  assignments that would collide with the new policy baseline before the
+  first policy apply.
+- [ ] Treat integration of existing deployments into the landing zone as a
+  separate engagement — out of scope for the factory and the generated
+  pipeline.
 
-## Stage 11 classify and generate
+## Subscription vending (create mode, ADR 0020)
 
-- [ ] Run `pwsh ./brownfield-import.ps1` without `-Apply`; it is plan-only and
-  emits `brownfield-classifications.generated.json`,
-  `brownfield-import-plan.json`, and `brownfield-import-audit.json`.
-- [ ] Classify every resource as Adopt, Ignore, Replace, or Require-Approval.
-  Missing entries inherit the configured default, which should remain Ignore.
-- [ ] For every Adopt entry, provide and independently review the exact
-  Terraform resource address and active layer. The generator never guesses an
-  address.
-- [ ] For every Replace or Require-Approval entry, provide an accountable
-  `approvalReference`. Neither classification emits an import or deletion.
-- [ ] Confirm all supported Azure probes are conclusive; Forbidden,
-  Unavailable, and Error results must not be treated as empty.
-- [ ] Review `brownfield-import-plan.json` and confirm
-  `executesTerraformImport=false`.
-- [ ] Set `LZ_IMPORT_APPLY=true`, then run `./brownfield-import.sh` or
-  `pwsh ./brownfield-import.ps1 -Apply`. Apply only writes review artifacts and
-  updates `render-manifest.json`; it does not touch Terraform state.
-- [ ] Preserve the classification, plan, audit, discovery inventory, and
-  updated renderer manifest as change evidence.
-- [ ] Review every generated `imports.generated.tf` and
-  `scripts/import-*.generated.sh` line against the approved resource ID,
-  address, layer, and current state backup.
-- [ ] Run a speculative plan and require zero unintended destroy/replace
-  actions before approving adoption. Any destructive exception requires the
-  repository's `approved-destroy` control and the recorded owner approval.
-- [ ] Execute generated import commands only in an authenticated,
-  change-controlled operator session; the factory never executes them.
+- [ ] When `azure.subscriptions.mode` is `create`, run
+  `pwsh ./scripts/New-LzSubscriptions.ps1 -ConfigPath <lz-config.json>`
+  plan-first and review the billing scope and planned names it resolves.
+- [ ] Re-run with `-Apply` to create the subscriptions and patch the IDs back
+  into `lz-config.json` (a `.bak` is written beside it); confirm the script
+  reports a successful schema re-validation.
+- [ ] For agreement types without programmatic creation (CSP,
+  pay-as-you-go), create the subscriptions in the portal / Partner Center
+  and run the script with `-Manual -Apply` to paste the IDs.
 
 ## Stage 12 Factory CI variables
 
@@ -177,8 +238,12 @@ downloading or validating live evidence in this environment.
 
 - [ ] Ensure GitHub Actions is enabled and allowed to use the SHA-pinned actions
   in `.github/workflows/factory-ci.yml`.
-- [ ] Add the exact `Factory CI / Factory CI` context to required `main` status
-  checks after its first successful run, retaining `qlty check`.
+- [ ] Add the exact `Factory CI` context (GitHub records the job-level check
+  name, not `Factory CI / Factory CI`) to required `main` status checks after
+  its first successful run, via the branch-protection API
+  (`gh api -X PUT repos/<owner/repo>/branches/main/protection --input
+  <payload>`) — upstream factory repo only; client copies are never hardened
+  (decisions 0004/0007) — and read the setting back the same way.
 - [ ] Confirm the workflow has only `contents: read` permission and receives no
   Azure, GitHub administration, HCP, backend, or customer credentials.
 - [ ] Review the uploaded `factory-ci-<run-id>` artifact and
@@ -191,9 +256,28 @@ downloading or validating live evidence in this environment.
 - [ ] Resolve every failed check. Do not mark release gates true from an
   incomplete/skipped run.
 - [ ] Read back branch protection/rulesets through the GitHub API and prove a
-  pull request cannot merge when `Factory CI / Factory CI` fails.
+  pull request cannot merge when `Factory CI` fails.
 
-## Stage 13 dogfood variables
+## Stage 13 dogfood — ⛔ SUPERSEDED 2026-08-15, do not execute
+
+> The `Dogfood Instance` workflow and the self-deploying instance these two
+> sections drive were deleted by
+> [ADR 0013](decisions/0013-generator-only-avm-architecture.md), and the
+> `dogfoodInstanceAppliesGreen` release gate they set no longer exists in
+> `factory-version.json` — it was replaced by
+> `endToEndGenerationProofPasses`, which **passed** on GitHub-hosted runners
+> for both topologies on 2026-08-17.
+>
+> **What replaces them**: the generation half is discharged by that proof;
+> the apply half is TODO item 4.7, "first real instantiation", sequenced by
+> [runbooks/go-live-opening.md](runbooks/go-live-opening.md) step 5. Its
+> acceptance criteria are the Stage 14 sections below, read against the
+> generated repository rather than a dogfood instance.
+>
+> Both sections are retained as a record of the retired gate. Every variable
+> and workflow they name is gone.
+
+### Stage 13 dogfood variables (historical)
 
 - [ ] Store the complete approved HCW `lz-config.json` as repository variable
   `LZ_DOGFOOD_CONFIG_JSON`; confirm it targets
@@ -211,7 +295,7 @@ downloading or validating live evidence in this environment.
   `LZ_DOGFOOD_OUTPUT`, `LZ_DOGFOOD_EVIDENCE`, `LZ_DOGFOOD_MODE`,
   `LZ_DOGFOOD_LAYER`, and `LZ_DOGFOOD_REPOSITORY`.
 
-## Stage 13 execute and verify
+### Stage 13 execute and verify (historical)
 
 - [ ] Run `Dogfood Instance` in `Render` mode and review the generated manifest.
 - [ ] Run every rendered layer in `Plan` mode with the read-only identity.
@@ -233,28 +317,42 @@ downloading or validating live evidence in this environment.
 
 ## Stage 14 release evidence variables
 
+> **Reconciled 2026-08-19 to the evidence the evaluator actually reads.**
+> `factory/release/Invoke-ReleaseReadiness.ps1` takes the **end-to-end
+> generation report**, not a dogfood report: `LZ_RELEASE_E2E_REPORT` and
+> attestation field `e2eReportSha256`/`e2eEvidenceVerified`. The former
+> `LZ_RELEASE_DOGFOOD_REPORT` / `dogfood-report.json` names are gone with
+> ADR 0013 — supplying them fails the run.
+
 - [ ] Set repository variable `LZ_RELEASE_MAX_EVIDENCE_AGE_HOURS`; default 168
-  requires Factory CI, dogfood, and attestation evidence from the last seven
-  days.
+  requires Factory CI, end-to-end generation, and attestation evidence from
+  the last seven days.
 - [ ] Build `LZ_RELEASE_ATTESTATION_JSON` against
   `factory/release/release-attestation.schema.json`.
 - [ ] Include the exact lowercase SHA-256 values of `factory-ci-report.json`
-  and `dogfood-report.json`, the reviewer, approval reference, repository,
-  factory version, issuance time, and every required read-back boolean.
+  and the **e2e generation report**, the reviewer, approval reference,
+  repository, factory version, issuance time, and every required read-back
+  boolean.
 - [ ] For local execution, set `LZ_RELEASE_FACTORY_CI_REPORT`,
-  `LZ_RELEASE_DOGFOOD_REPORT`, `LZ_RELEASE_ATTESTATION_PATH`,
+  `LZ_RELEASE_E2E_REPORT`, `LZ_RELEASE_ATTESTATION_PATH`,
   `LZ_RELEASE_EVIDENCE`, and `LZ_RELEASE_EXPECTED_REPOSITORY`.
 - [ ] Use `LZ_RELEASE_ALLOW_INCOMPLETE=true` only to generate diagnostic
   evidence. An incomplete report is never promotion approval.
 
 ## Stage 14 attest and promote
 
-- [ ] Select a successful, unskipped Factory CI run for factory v0.9.0 and
-  record its workflow run ID.
-- [ ] Select a successful Stage 13 `Apply` run with layer `all`,
-  `externalMutation=true`, and `releaseGateEligible=true`; record its run ID.
-- [ ] Independently verify the complete dogfood deployment, live OIDC token
-  exchange, active emitted modules, branch protection, and evidence ownership.
+- [ ] Select a successful, unskipped Factory CI run for the factory version
+  stamped in `factory-version.json` (0.11.0 as of 2026-08-17) and record its
+  workflow run ID.
+- [ ] Select a successful `e2e-generation-proof.yml` run covering **both**
+  topologies with real registry access; record its run ID. Findings R04/R05
+  check that its report targets this repository and the current factory
+  version, and that it passed every gate — UI-driven config, zero residual
+  placeholders, manifest match, `terraform init`+`validate`, zero GUIDs.
+- [ ] Independently verify the first real instantiation (TODO item 4.7), live
+  OIDC token exchange, active emitted modules, branch protection, and
+  evidence ownership. `oidcTokenExchangeVerifiedLive` is the one gate with no
+  evidence until that apply runs.
 - [ ] Compute both report SHA-256 values before approving the attestation.
 - [ ] Run `Release Readiness` with the two exact run IDs and review the retained
   `release-readiness-report.json` and `release-gates.proposed.json`.
